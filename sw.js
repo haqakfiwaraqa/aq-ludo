@@ -1,5 +1,5 @@
 // عالقهوة — service worker بسيط: شبكة الأول، وكاش لما النت يقطع
-const CACHE = 'aq-v3';
+const CACHE = 'aq-v4';
 const FILES = ['/', 'index.html', 'app.css', 'manifest.json', 'icon.svg',
   'engine.js', 'sound.js', 'app-core.js', 'table-scene.js', 'domino.js', 'backgammon.js',
   'cards.js', 'tarnib.js', 'basra.js', 'rami.js', 'shayeb.js', 'tug.js', 'chess.js', 'app-board.js'];
