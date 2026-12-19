@@ -532,13 +532,23 @@
   }
   AQ.onlineSend = onlineSend;
 
+  function offlineToast(ws) {
+    if (S.online && S.online.ws && S.online.ws !== ws) return;
+    S.online = null;
+    AQ.toast('اللعب أونلاين مش متاح على اللينك ده — العبوا على نفس الموبايل');
+    if (S.view !== 'board') { S.view = 'home'; AQ.render(); }
+  }
+
   AQ.connectOnline = function (mode, code) {
     var proto = location.protocol === 'https:' ? 'wss' : 'ws';
     var me = S.players[0];
     var ws = new WebSocket(proto + '://' + location.host + '/ws');
     var token = 'tk' + Math.random().toString(36).slice(2) + Date.now().toString(36);
     S.online = { ws: ws, code: null, seat: null, seats: [], mode: mode, token: token };
+    var opened = false;
+    ws.onerror = function () { if (!opened) offlineToast(ws); };
     ws.onopen = function () {
+      opened = true;
       ws.send(JSON.stringify({
         type: mode === 'create' ? 'create' : 'join',
         code: code, name: me.name, avatar: me.avatar, gender: me.gender, token: token
@@ -608,6 +618,7 @@
       }
     };
     ws.onclose = function () {
+      if (!opened) { offlineToast(ws); return; }
       if (S.mode !== 'online' || !S.online || !S.online.code) return;
       if (!S.game) { AQ.toast('الاتصال بالغرفة قفل'); return; }
       AQ.toast('الاتصال قفل — بنحاول نرجع…');
@@ -643,7 +654,11 @@
     var me = S.players[0];
     var ws = new WebSocket(proto + '://' + location.host + '/ws');
     S.online = { ws: ws, code: null, seat: null, seats: [], mode: 'quick', quick: true };
+    var qopened = false;
+    ws.onerror = function () { if (!qopened) offlineToast(ws); };
+    ws.onclose = function () { if (!qopened) offlineToast(ws); };
     ws.onopen = function () {
+      qopened = true;
       ws.send(JSON.stringify({ type: 'quick', game: S.activeGame, name: me.name, avatar: me.avatar, gender: me.gender }));
     };
     ws.onmessage = function (e) {
