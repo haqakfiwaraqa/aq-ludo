@@ -36,6 +36,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await new Promise(r=>setTimeout(r,900));
     return {board:!!document.querySelector('#board, .dominoscreen, .screen'), tiles:document.querySelectorAll('.tile, .bone, .domino').length};
   });
+  await p.screenshot({path:'/downloads/ahwa-2-board.png'});
   console.log(JSON.stringify({st,snd,game,errs},null,1));
   await b.close(); srv.close();
 })();

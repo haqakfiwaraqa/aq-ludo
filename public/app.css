@@ -881,3 +881,18 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 .aw-shelf .radio{background:linear-gradient(160deg,#8a6438,#3a2512)}
 .aw-shelf .radio .dial{background:linear-gradient(90deg,#ffe6b0,#c08f3d);box-shadow:0 0 6px rgba(255,210,140,.35)}
 .aw-shelf .radio:after{content:'';position:absolute;left:6px;bottom:-8px;width:2px;height:10px;background:#1a1108;transform:rotate(18deg)}
+
+/* ===== حاجات على ترابيزة اللعب (بره البورد) ===== */
+.tablescreen{position:relative}
+.tablescreen:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background:
+    radial-gradient(circle at 12% 92%, rgba(0,0,0,.34) 0 9px, rgba(255,220,170,.05) 9px 11px, transparent 11px),
+    radial-gradient(circle at 18% 88%, rgba(0,0,0,.26) 0 7px, rgba(255,220,170,.04) 7px 9px, transparent 9px),
+    radial-gradient(60% 30% at 50% 0%, rgba(255,200,130,.05), transparent 70%),
+    radial-gradient(70% 40% at 50% 100%, rgba(0,0,0,.35), transparent 72%)}
+.tablescreen:after{content:'';position:absolute;left:6px;bottom:112px;width:22px;height:22px;pointer-events:none;z-index:0;opacity:.5;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(20,10,4,.9) 0 1.6px, transparent 2px),
+    radial-gradient(circle at 62% 62%, rgba(20,10,4,.85) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 74% 26%, rgba(20,10,4,.8) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 44% 78%, rgba(20,10,4,.8) 0 1.4px, transparent 2px)}
