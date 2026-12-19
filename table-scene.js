@@ -76,7 +76,8 @@
       return '<div class="seatp ' + s.cls + '">' +
         '<div class="sav">' + (s.av ? '<img src="' + s.av + '">' : AQ.esc(AQ.initial(s.name))) + '</div>' +
         '<div class="snm ' + (s.me ? 'me' : '') + '">' + AQ.esc(s.name) + '</div>' +
-        '<div class="sdrink">' + glass(drinks[s.cls]) + '</div>' +
+        '<div class="sdrink">' + glass(drinks[s.cls]) +
+          ((drinks[s.cls] === 'tea' || drinks[s.cls] === 'coffee') ? '<i class="steam"></i><i class="steam s2"></i>' : '') + '</div>' +
         '</div>';
     }).join('');
 
@@ -98,8 +99,30 @@
         '</div>' +
       '</div>' +
       '<div class="tscene">' +
+        '<div class="ahwa">' +
+          '<div class="aw-wall"></div>' +
+          '<div class="aw-stain s1"></div><div class="aw-stain s2"></div><div class="aw-stain s3"></div>' +
+          '<div class="aw-lamp"><i class="cord"></i><i class="shade"></i><i class="bulb"></i><i class="cone"></i></div>' +
+          '<div class="aw-mirror"><i class="stk"></i></div>' +
+          '<div class="aw-frame"><i class="pic"></i></div>' +
+          '<div class="aw-clock"><i class="hh"></i><i class="mm"></i><i class="pin"></i></div>' +
+          '<div class="aw-tv"><i class="scr"></i><i class="glow"></i></div>' +
+          '<div class="aw-shelf"><i class="board"></i><i class="radio"><b class="dial"></b><b class="grill"></b></i><i class="tin"></i><i class="glassrow"></i></div>' +
+          '<div class="aw-floor"></div>' +
+          '<div class="aw-dust"><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+          '<div class="aw-hookah"><i class="base"></i><i class="stem"></i><i class="bowl"></i><i class="hose"></i><i class="coal"></i></div>' +
+          '<div class="aw-smoke"><i></i></div>' +
+        '</div>' +
         '<div class="chair c1"></div><div class="chair c2"></div><div class="chair c3"></div><div class="chair c4"></div>' +
-        '<div class="ttable"><div class="twood"></div><div class="tshine"></div></div>' +
+        '<div class="ttable"><div class="twood"></div><div class="tshine"></div>' +
+          '<div class="tprops">' +
+            '<i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>' +
+            '<span class="tray"><b class="sugar"></b><b class="sugarlid"></b><b class="spoon"></b></span>' +
+            '<span class="ashtray"><b class="ash"></b><b class="cig"></b><b class="smoke"></b></span>' +
+            '<span class="tissues"></span>' +
+            '<span class="seeds"><b></b><b></b><b></b><b></b></span>' +
+            '<span class="dicetray"><b class="die d1"></b><b class="die d2"></b></span>' +
+          '</div></div>' +
         seatHTML +
         '<div class="titems">' + items + '</div>' +
         '<div class="thint">دوس على أي لعبة على الترابيزة</div>' +
