@@ -1,0 +1,5 @@
+node_modules/
+out/
+android/build/
+android/app/assets/www/
+*.log
