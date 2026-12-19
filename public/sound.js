@@ -57,6 +57,70 @@
     src.start(t); src.stop(t + 0.32);
   }
 
+
+  // راديو بعيد في القهوة: نغمة منخفضة بتتردد، زي حد مشغّل أغنية على راديو قديم
+  function radio(ctx, dest, t, dur, gain) {
+    var out = ctx.createGain(); out.gain.value = gain; out.connect(dest);
+    var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 3.2; bp.frequency.value = 620;
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1700;
+    bp.connect(lp); lp.connect(out);
+    var notes = [196, 220, 247, 294];
+    var tt = t;
+    for (var i = 0; i < 26 && tt < t + dur; i++) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sawtooth'; o.frequency.value = notes[i % notes.length] * (Math.random() < .2 ? 2 : 1);
+      var len = 0.5 + Math.random() * 0.7;
+      g.gain.setValueAtTime(0.0001, tt);
+      g.gain.linearRampToValueAtTime(0.35, tt + 0.06);
+      g.gain.linearRampToValueAtTime(0.22, tt + len * 0.7);
+      g.gain.exponentialRampToValueAtTime(0.0005, tt + len);
+      o.connect(g); g.connect(bp);
+      o.start(tt); o.stop(tt + len + 0.05);
+      tt += len * (0.7 + Math.random() * 0.5);
+    }
+    // تذبذب الراديو (فيدينج)
+    var lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.13;
+    var lg = ctx.createGain(); lg.gain.value = 0.012;
+    lfo.connect(lg); lg.connect(out.gain);
+    lfo.start(t); lfo.stop(t + dur);
+    return out;
+  }
+
+  // ضحكة بعيدة
+  function laugh(ctx, dest, t, gain) {
+    var src = ctx.createBufferSource();
+    src.buffer = noiseBuffer(ctx, 0.7, 'pink');
+    var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 2.4;
+    var g = ctx.createGain();
+    for (var k = 0; k < 4; k++) {
+      var tt = t + k * 0.13;
+      bp.frequency.setValueAtTime(700 + Math.random() * 500, tt);
+      g.gain.setValueAtTime(0.0001, tt);
+      g.gain.linearRampToValueAtTime(gain * (0.8 + Math.random() * 0.4), tt + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0004, tt + 0.1);
+    }
+    src.connect(bp); bp.connect(g); g.connect(dest);
+    src.start(t); src.stop(t + 0.8);
+  }
+
+  // تقليب الشاي بالملعقة
+  function stir(ctx, dest, t, gain) {
+    for (var i = 0; i < 5; i++) clink(ctx, dest, t + i * 0.17, gain, 2600 + Math.random() * 500);
+  }
+
+  // فقاقيع الشيشة
+  function bubbles(ctx, dest, t, gain) {
+    var src = ctx.createBufferSource();
+    src.buffer = noiseBuffer(ctx, 0.9, 'brown');
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520;
+    var g = ctx.createGain(); g.gain.value = 0.0001;
+    var lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 9 + Math.random() * 5;
+    var lg = ctx.createGain(); lg.gain.value = gain;
+    lfo.connect(lg); lg.connect(g.gain);
+    src.connect(lp); lp.connect(g); g.connect(dest);
+    src.start(t); src.stop(t + 0.9); lfo.start(t); lfo.stop(t + 0.9);
+  }
+
   // دوشة القهوة: ضوضاء منخفضة + كلام مش مفهوم + كوبايات + كراسي، كلها تحت الكلام
   function ambience(ctx, dest, opts) {
     opts = opts || {};
@@ -92,13 +156,20 @@
       lfo.start(0); lfo.stop(dur + 0.5);
     });
 
-    // كوبايات وكراسي على فترات
+    // راديو بعيد تحت الدوشة
+    radio(ctx, out, 0.5, dur, 0.020);
+
+    // كوبايات وكراسي وضحك وتقليب شاي وفقاقيع على فترات
     var t = 1.2;
     while (t < dur) {
-      if (Math.random() < 0.55) clink(ctx, out, t, 0.05 + Math.random() * 0.03, 1900 + Math.random() * 900);
+      var r = Math.random();
+      if (r < 0.50) clink(ctx, out, t, 0.05 + Math.random() * 0.03, 1900 + Math.random() * 900);
       if (Math.random() < 0.12) chairScrape(ctx, out, t + 0.2, 0.035);
-      if (Math.random() < 0.3) murmurSwell(ctx, out, t + 0.4, 1.4 + Math.random(), 0.05);
-      t += 1.6 + Math.random() * 2.2;
+      if (Math.random() < 0.30) murmurSwell(ctx, out, t + 0.4, 1.4 + Math.random(), 0.05);
+      if (Math.random() < 0.16) stir(ctx, out, t + 0.3, 0.028);
+      if (Math.random() < 0.10) laugh(ctx, out, t + 0.7, 0.030);
+      if (Math.random() < 0.10) bubbles(ctx, out, t + 0.5, 0.030);
+      t += 1.5 + Math.random() * 2.1;
     }
     return out;
   }

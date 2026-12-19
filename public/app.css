@@ -430,8 +430,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='4'/><feColorMatrix type='saturate' values='0'/></filter><rect width='300' height='300' filter='url(%23w)'/></svg>")}
 .tshine{position:absolute;left:14%;top:6%;width:52%;height:32%;border-radius:50%;
   background:radial-gradient(closest-side, rgba(255,225,180,.22), transparent 70%);filter:blur(6px)}
-.chair{position:absolute;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 40% 30%, #3a2415, #1a0f08);filter:blur(1px);opacity:.95;z-index:0}
-.chair.c1{left:-30px;top:26px}.chair.c2{right:-30px;top:26px}.chair.c3{left:-30px;bottom:70px}.chair.c4{right:-30px;bottom:70px}
+.chair{position:absolute;width:116px;height:116px;border-radius:50%;background:radial-gradient(circle at 40% 30%, #4a2f1c, #241407);filter:blur(1.5px);opacity:.82;z-index:0;box-shadow:inset 0 0 22px rgba(255,180,100,.10)}
+.chair.c1{left:-34px;top:30px}.chair.c2{right:-34px;top:30px}.chair.c3{left:-34px;bottom:70px}.chair.c4{right:-34px;bottom:70px}
 .seatp{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:3}
 .seatp.tl{left:8px;top:44px}.seatp.tr{right:8px;top:44px}.seatp.bl{left:8px;bottom:86px}.seatp.br{right:8px;bottom:86px}
 .sav{width:48px;height:48px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:800;font-size:20px;color:#1b1109;
@@ -725,3 +725,159 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 #swap-ask .swk-h{font-size:15px;margin-bottom:10px;color:#f3d9a4;font-weight:800}
 #swap-ask .note-card{background:rgba(255,255,255,.05);border-radius:12px;padding:10px;font-size:13px;line-height:1.7;color:#eadfd0}
 #swap-ask .btn{min-height:44px}
+
+/* ================= أجواء القهوة البلدى على الترابيزة ================= */
+.ahwa{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aw-wall{position:absolute;inset:0 0 40% 0;
+  background:
+    radial-gradient(120% 80% at 50% -20%, rgba(255,190,110,.20), transparent 62%),
+    linear-gradient(180deg,#3a2a1c 0%, #2e2116 55%, #241a11 100%);}
+.aw-wall:after{content:'';position:absolute;inset:0;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23p)' opacity='.5'/></svg>");
+  mix-blend-mode:overlay}
+.aw-stain{position:absolute;border-radius:50%;filter:blur(9px);opacity:.5;
+  background:radial-gradient(circle, rgba(90,60,30,.85), rgba(60,38,18,0) 70%)}
+.aw-stain.s1{width:120px;height:90px;left:-18px;top:8px}
+.aw-stain.s2{width:90px;height:70px;right:52px;top:2px;opacity:.35}
+.aw-stain.s3{width:150px;height:60px;left:38%;top:66px;opacity:.25}
+.aw-floor{position:absolute;left:0;right:0;bottom:0;height:40%;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.15) 30%),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.35) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0 1px, transparent 1px 46px),
+    linear-gradient(180deg,#241812,#150e09)}
+/* اللمبة المعلّقة */
+.aw-lamp{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:120px;height:130px}
+.aw-lamp .cord{position:absolute;left:50%;top:0;width:2px;height:34px;background:#0e0906;transform:translateX(-50%)}
+.aw-lamp .shade{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:0;height:0;
+  border-left:22px solid transparent;border-right:22px solid transparent;border-top:18px solid #2a1d13}
+.aw-lamp .bulb{position:absolute;left:50%;top:46px;transform:translateX(-50%);width:11px;height:13px;border-radius:50%;
+  background:radial-gradient(circle,#fff2c8,#ffb347 60%,#c8781d);box-shadow:0 0 22px 10px rgba(255,180,90,.35);
+  animation:lampflick 5.5s ease-in-out infinite}
+.aw-lamp .cone{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:300px;height:230px;
+  background:radial-gradient(closest-side at 50% 0%, rgba(255,200,120,.42), rgba(255,170,80,.14) 55%, transparent 80%);
+  filter:blur(2px);animation:lampbreathe 7s ease-in-out infinite}
+@keyframes lampflick{0%,100%{opacity:1}42%{opacity:.86}44%{opacity:1}70%{opacity:.9}}
+@keyframes lampbreathe{0%,100%{opacity:.92}50%{opacity:1}}
+/* مرايا وحاجيات على الحيطة */
+.aw-mirror{position:absolute;left:62px;top:5px;width:46px;height:58px;border-radius:6px;
+  background:linear-gradient(160deg,#5b452a,#3a2b18);padding:3px;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.aw-mirror:after{content:'';position:absolute;inset:3px;border-radius:4px;
+  background:linear-gradient(150deg, rgba(255,225,180,.16), rgba(60,44,28,.9) 60%),
+    radial-gradient(60% 40% at 30% 20%, rgba(255,235,200,.22), transparent 70%)}
+.aw-mirror .stk{position:absolute;right:6px;bottom:8px;width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle,#d9a23c,#8a5f1c);z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.aw-frame{position:absolute;right:62px;top:5px;width:44px;height:56px;border-radius:3px;
+  background:linear-gradient(150deg,#7a5a2c,#412c13);padding:3px;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.aw-frame .pic{position:absolute;inset:3px;border-radius:2px;
+  background:linear-gradient(160deg,#8a6a3f,#5a3f22 55%,#3a2814);
+  box-shadow:inset 0 0 12px rgba(0,0,0,.55)}
+.aw-frame .pic:after{content:'';position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
+  width:22px;height:26px;border-radius:40% 40% 45% 45%;background:rgba(30,20,10,.55)}
+.aw-clock{position:absolute;left:50%;top:2px;width:30px;height:30px;transform:translateX(-96px);border-radius:50%;
+  background:radial-gradient(circle,#efe2c6,#c8b491);box-shadow:0 4px 10px rgba(0,0,0,.5), inset 0 0 0 2px #4a3520}
+.aw-clock .hh,.aw-clock .mm{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;background:#241708;border-radius:2px}
+.aw-clock .hh{width:2px;height:11px;margin-left:-1px;transform:rotate(40deg)}
+.aw-clock .mm{width:2px;height:15px;margin-left:-1px;transform:rotate(150deg)}
+.aw-clock .pin{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#241708}
+/* رف الراديو */
+.aw-shelf{position:absolute;left:50%;top:88px;transform:translateX(-50%);width:140px;height:40px}
+.aw-shelf .board{position:absolute;left:0;right:0;bottom:0;height:6px;border-radius:2px;
+  background:linear-gradient(180deg,#6b4a28,#3a2614);box-shadow:0 6px 12px rgba(0,0,0,.55)}
+.aw-shelf .radio{position:absolute;left:6px;bottom:6px;width:58px;height:34px;border-radius:4px;
+  background:linear-gradient(160deg,#7a5a34,#3f2a15);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.aw-shelf .radio .dial{position:absolute;left:5px;top:5px;width:22px;height:9px;border-radius:2px;
+  background:linear-gradient(90deg,#f2d9a0,#b98a3d);opacity:.85}
+.aw-shelf .radio .grill{position:absolute;right:5px;top:5px;width:22px;height:24px;border-radius:2px;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.55) 0 2px, rgba(255,220,160,.10) 2px 4px)}
+.aw-shelf .tin{position:absolute;left:74px;bottom:6px;width:22px;height:26px;border-radius:3px;
+  background:linear-gradient(160deg,#8f6a3a,#4a3018)}
+.aw-shelf .glassrow{position:absolute;right:4px;bottom:6px;width:34px;height:22px;border-radius:2px 2px 6px 6px;
+  background:linear-gradient(180deg, rgba(200,235,240,.35), rgba(120,180,190,.25));box-shadow:inset 0 -6px 8px rgba(255,255,255,.10)}
+/* تراب في نور اللمبة */
+.aw-dust i{position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(255,225,180,.75);
+  animation:dustup linear infinite}
+.aw-dust i:nth-child(1){left:34%;top:70%;animation-duration:14s;animation-delay:0s}
+.aw-dust i:nth-child(2){left:52%;top:60%;animation-duration:18s;animation-delay:2s}
+.aw-dust i:nth-child(3){left:64%;top:74%;animation-duration:16s;animation-delay:4s}
+.aw-dust i:nth-child(4){left:44%;top:52%;animation-duration:20s;animation-delay:6s}
+.aw-dust i:nth-child(5){left:58%;top:80%;animation-duration:15s;animation-delay:8s}
+.aw-dust i:nth-child(6){left:40%;top:86%;animation-duration:19s;animation-delay:3s}
+@keyframes dustup{0%{transform:translateY(0);opacity:0}12%{opacity:.8}100%{transform:translateY(-120px) translateX(10px);opacity:0}}
+.aw-smoke{position:absolute;left:76%;top:64%;width:40px;height:60px}
+.aw-smoke i{position:absolute;left:50%;bottom:0;width:2px;height:26px;border-radius:50%;
+  background:linear-gradient(180deg, rgba(230,225,215,0), rgba(230,225,215,.35));filter:blur(2px);
+  animation:smokerise 6s ease-in-out infinite}
+@keyframes smokerise{0%{transform:translateY(0) scaleY(.6);opacity:0}20%{opacity:.6}100%{transform:translateY(-46px) scaleY(1.4) translateX(6px);opacity:0}}
+/* بخار الشاي */
+.steam{position:absolute;left:50%;top:-8px;width:2px;height:16px;border-radius:50%;margin-left:-3px;
+  background:linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.45));filter:blur(1.4px);
+  animation:steamup 3.4s ease-in-out infinite}
+.steam.s2{left:60%;animation-delay:1.5s;height:13px}
+@keyframes steamup{0%{transform:translateY(4px) scaleY(.5);opacity:0}30%{opacity:.55}100%{transform:translateY(-16px) scaleY(1.2) translateX(3px);opacity:0}}
+/* اللاعيبة قريبين وبيتحركوا خفيف */
+.seatp{animation:seatbob 6s ease-in-out infinite}
+.seatp.tl{animation-delay:.4s}.seatp.tr{animation-delay:1.6s}.seatp.bl{animation-delay:2.8s}.seatp.br{animation-delay:1s}
+@keyframes seatbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+/* حاجيات على الترابيزة */
+.tprops{position:absolute;inset:0;pointer-events:none}
+.tprops .ring{position:absolute;border-radius:50%;border:2px solid rgba(0,0,0,.22);opacity:.7}
+.tprops .ring.r1{width:26px;height:26px;left:13%;top:62%}
+.tprops .ring.r2{width:20px;height:20px;left:70%;top:70%;opacity:.5}
+.tprops .ring.r3{width:16px;height:16px;left:52%;top:13%;opacity:.4}
+.tprops .tray{position:absolute;left:6%;top:34%;width:52px;height:44px;border-radius:8px;
+  background:radial-gradient(closest-side, rgba(255,220,160,.18), rgba(0,0,0,.15));box-shadow:inset 0 0 0 1px rgba(255,220,170,.18)}
+.tprops .tray .sugar{position:absolute;left:9px;top:9px;width:26px;height:22px;border-radius:4px;
+  background:linear-gradient(160deg,#efe6d2,#b9a888);box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.tprops .tray .sugarlid{position:absolute;left:11px;top:6px;width:22px;height:6px;border-radius:3px;background:#fdf6e6;opacity:.9}
+.tprops .tray .spoon{position:absolute;right:4px;bottom:6px;width:18px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,#e8e2d2,#9c9484);transform:rotate(-18deg)}
+.tprops .ashtray{position:absolute;right:8%;bottom:12%;width:40px;height:20px;border-radius:50%;
+  background:radial-gradient(circle at 40% 30%, #cfc6b4, #6b6355);box-shadow:0 4px 8px rgba(0,0,0,.5)}
+.tprops .ashtray .ash{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:12px;height:5px;border-radius:50%;background:#3a3229}
+.tprops .ashtray .cig{position:absolute;left:60%;top:3px;width:16px;height:4px;border-radius:2px;
+  background:linear-gradient(90deg,#f2ede0,#d8cfbc);transform:rotate(-14deg)}
+.tprops .ashtray .cig:after{content:'';position:absolute;right:-2px;top:0;width:4px;height:4px;border-radius:50%;
+  background:radial-gradient(circle,#ff8a3d,#c23a12);box-shadow:0 0 6px 2px rgba(255,120,40,.55);animation:emberpulse 3s ease-in-out infinite}
+@keyframes emberpulse{0%,100%{opacity:.85}50%{opacity:.45}}
+.tprops .tissues{position:absolute;left:16%;bottom:10%;width:30px;height:20px;border-radius:3px;
+  background:linear-gradient(160deg,#d8cfb8,#8f8468);box-shadow:0 4px 8px rgba(0,0,0,.45)}
+.tprops .tissues:after{content:'';position:absolute;left:8px;top:-6px;width:14px;height:10px;border-radius:3px 3px 0 0;
+  background:linear-gradient(180deg,#fbf7ee,#ddd4bf);transform:rotate(-6deg)}
+.tprops .seeds{position:absolute;right:12%;top:26%;width:34px;height:26px;border-radius:50% 50% 46% 46%;
+  background:radial-gradient(closest-side,#cfc3a6,#8a7f66);box-shadow:0 3px 7px rgba(0,0,0,.45)}
+.tprops .seeds b{position:absolute;width:3px;height:2px;border-radius:50%;background:#4a3f2c;opacity:.85}
+.tprops .seeds b:nth-child(1){left:10px;top:9px}.tprops .seeds b:nth-child(2){left:18px;top:13px}
+.tprops .seeds b:nth-child(3){left:13px;top:17px}.tprops .seeds b:nth-child(4){left:21px;top:8px}
+.tprops .dicetray{position:absolute;left:9%;top:16%;width:52px;height:34px;border-radius:50%;
+  background:radial-gradient(closest-side, rgba(60,35,18,.9), rgba(30,17,8,.95));box-shadow:inset 0 2px 6px rgba(0,0,0,.7), 0 4px 10px rgba(0,0,0,.45)}
+.tprops .die{position:absolute;width:14px;height:14px;border-radius:3px;
+  background:linear-gradient(160deg,#fffdf6,#ddd4bd);box-shadow:0 2px 4px rgba(0,0,0,.55)}
+.tprops .die:after{content:'';position:absolute;inset:3px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, #2b1f14 1.2px, transparent 1.4px),
+             radial-gradient(circle at 70% 70%, #2b1f14 1.2px, transparent 1.4px)}
+.tprops .die.d1{left:10px;top:9px;transform:rotate(-14deg)}
+.tprops .die.d2{left:26px;top:13px;transform:rotate(12deg)}
+/* سكافيين خفيف على الشاشة كلها */
+.ahwa:after{content:'';position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 50% 6%, transparent 40%, rgba(0,0,0,.35) 100%)}
+
+/* شيشة في الركن وكرسي فاضي — القهوة فيها ناس */
+.aw-hookah{position:absolute;left:-6px;bottom:34%;width:44px;height:96px;opacity:.85}
+.aw-hookah .base{position:absolute;left:8px;bottom:0;width:28px;height:30px;border-radius:50% 50% 40% 40%;
+  background:linear-gradient(160deg,#c9a24a,#6d4c14);box-shadow:inset -4px -4px 8px rgba(0,0,0,.5)}
+.aw-hookah .stem{position:absolute;left:20px;bottom:26px;width:4px;height:44px;background:linear-gradient(180deg,#d8c07a,#7a5a22)}
+.aw-hookah .bowl{position:absolute;left:13px;bottom:66px;width:18px;height:14px;border-radius:50% 50% 40% 40%;
+  background:linear-gradient(160deg,#5a3a1c,#2a1a0c)}
+.aw-hookah .hose{position:absolute;left:22px;bottom:36px;width:20px;height:30px;border-radius:0 0 12px 12px;
+  border-right:3px solid rgba(40,26,14,.9);border-bottom:3px solid rgba(40,26,14,.9)}
+.aw-hookah .coal{position:absolute;left:17px;bottom:79px;width:10px;height:4px;border-radius:50%;
+  background:radial-gradient(circle,#ff8a3d,#a83208);box-shadow:0 0 8px 3px rgba(255,120,40,.45);animation:emberpulse 4s ease-in-out infinite}
+
+/* وزرة الحيطة بين الحيطة والأرضية */
+.aw-wall:before{content:'';position:absolute;left:0;right:0;bottom:0;height:8px;
+  background:linear-gradient(180deg,#5a4128,#2c1d12);box-shadow:0 -1px 0 rgba(255,210,150,.10)}
+
+.aw-shelf .radio{background:linear-gradient(160deg,#8a6438,#3a2512)}
+.aw-shelf .radio .dial{background:linear-gradient(90deg,#ffe6b0,#c08f3d);box-shadow:0 0 6px rgba(255,210,140,.35)}
+.aw-shelf .radio:after{content:'';position:absolute;left:6px;bottom:-8px;width:2px;height:10px;background:#1a1108;transform:rotate(18deg)}
