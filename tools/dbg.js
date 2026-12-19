@@ -1,27 +1,23 @@
-const puppeteer = require('puppeteer-core');
-(async () => {
-  const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage'] });
-  const p = await b.newPage();
-  p.on('pageerror', e => console.log('PAGEERR', e.message));
-  await p.goto('http://localhost:4173/', { waitUntil: 'domcontentloaded' });
-  const out = await p.evaluate(() => {
-    const CB = window.Cards; const log = [];
-    const st = CB.createGame([{name:'أ'},{name:'ب'},{name:'ج'},{name:'د'}]);
-    log.push('phase=' + st.phase + ' bidTurn=' + st.bidTurn + ' hands=' + st.players.map(p=>p.hand.length).join(',') + ' dead=' + st.dead.length);
-    log.push('bid=' + JSON.stringify(CB.bid(st, 0)));
-    log.push('after bid phase=' + st.phase + ' hands=' + st.players.map(p=>p.hand.length).join(','));
-    log.push('discard=' + JSON.stringify(CB.autoDiscard(st)));
-    log.push('phase=' + st.phase + ' hands=' + st.players.map(p=>p.hand.length).join(','));
-    let n = 0;
-    while (st.phase === 'play' && n++ < 40) {
-      const legal = st.players[st.turn].hand.map((c,i)=>i).filter(i=>CB.legal(st,i));
-      if (!legal.length) { log.push('stuck turn=' + st.turn); break; }
-      const r = CB.playCard(st, legal[0]);
-      log.push('play t=' + st.turn + ' r=' + (r && r.type) + ' phase=' + st.phase);
-    }
-    log.push('end phase=' + st.phase + ' rr=' + JSON.stringify(st.roundResult));
-    return log;
+const puppeteer=require('puppeteer-core');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+  const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--hide-scrollbars','--force-color-profile=srgb']});
+  const p=await b.newPage();
+  await p.setViewport({width:412,height:900,deviceScaleFactor:2});
+  await p.goto(process.env.U,{waitUntil:'domcontentloaded'});
+  await sleep(2500);
+  const info=await p.evaluate(()=>{
+    const ts=document.querySelector('.tablescreen');
+    const sc=document.querySelector('.tscene');
+    const cs=ts?getComputedStyle(ts):null;
+    return {vw:innerWidth, vh:innerHeight, dpr:devicePixelRatio,
+      meta:(document.querySelector('meta[name=viewport]')||{}).content,
+      docH:document.documentElement.scrollHeight, bodyH:document.body.scrollHeight,
+      ts:ts?{cls:ts.className,h:ts.offsetHeight,w:ts.offsetWidth,pos:cs.position,ovf:cs.overflow}:null,
+      sc:sc?{h:sc.offsetHeight,w:sc.offsetWidth}:null,
+      scrollY:scrollY, active:document.activeElement&&document.activeElement.className};
   });
-  console.log(out.join('\n'));
+  console.log(JSON.stringify(info,null,1));
+  await p.screenshot({path:'/downloads/dbg-full.png',fullPage:true});
   await b.close();
 })();

@@ -1,27 +1,23 @@
-const puppeteer = require('puppeteer-core');
-(async () => {
-  const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage'] });
-  const p = await b.newPage();
-  p.on('pageerror', e => console.log('PAGEERR', e.message));
-  await p.goto('http://localhost:4173/', { waitUntil: 'domcontentloaded' });
-  const out = await p.evaluate(() => {
-    const CB = window.Cards; const log = [];
-    const st = CB.createGame([{name:'أ'},{name:'ب'},{name:'ج'},{name:'د'}]);
-    CB.bid(st, 0); CB.autoDiscard(st);
-    log.push('start hands=' + st.players.map(x=>x.hand.length).join(',') + ' trump=' + st.trump + ' buyer=' + st.buyer);
-    let n = 0;
-    while (st.phase === 'play' && n++ < 60) {
-      const me = st.players[st.turn];
-      const legal = me.hand.map((c,i)=>i).filter(i=>CB.legal(st,i));
-      if (!legal.length) { log.push('STUCK turn=' + st.turn + ' trick=' + st.trick.length + ' hands=' + st.players.map(x=>x.hand.length).join(',')); break; }
-      const before = st.trick.length;
-      CB.playCard(st, legal[0]);
-      if (st.trick.length === 0 && before === 3) log.push('trick done, tricksWon=' + st.tricksWon.join(',') + ' hands=' + st.players.map(x=>x.hand.length).join(','));
-    }
-    log.push('end phase=' + st.phase + ' hands=' + st.players.map(x=>x.hand.length).join(',') + ' tricksWon=' + st.tricksWon.join(',') + ' points=' + st.points.join(','));
-    log.push('rr=' + JSON.stringify(st.roundResult));
-    return log;
+const http=require('http'),fs=require('fs'),path=require('path');
+const puppeteer=require('puppeteer-core');
+const ROOT=process.env.HOME+'/ludo/public';
+const MIME={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.ttf':'font/ttf'};
+const srv=http.createServer((q,r)=>{let p=q.url.split('?')[0];if(p==='/')p='/index.html';const f=path.join(ROOT,p);fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);return r.end('x');}r.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream'});r.end(b);});});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+  await new Promise(r=>srv.listen(4201,r));
+  const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--hide-scrollbars']});
+  const p=await b.newPage();
+  await p.setViewport({width:412,height:900,deviceScaleFactor:2});
+  await p.goto('http://localhost:4201/',{waitUntil:'domcontentloaded'});
+  await sleep(2500);
+  const info=await p.evaluate(()=>{
+    const ts=document.querySelector('.tablescreen'), sc=document.querySelector('.tscene');
+    const home=document.querySelector('.screen.active')||document.querySelector('.screen');
+    return {docH:document.documentElement.scrollHeight, screens:[...document.querySelectorAll('.screen')].map(s=>({c:s.className,h:s.offsetHeight})),
+      ts:ts?{h:ts.offsetHeight,w:ts.offsetWidth}:null, sc:sc?{h:sc.offsetHeight,w:sc.offsetWidth}:null};
   });
-  console.log(out.join('\n'));
-  await b.close();
+  console.log(JSON.stringify(info));
+  await p.screenshot({path:'/downloads/dbg-local.png'});
+  await b.close(); srv.close();
 })();
