@@ -86,7 +86,7 @@
 
   AQ.toast = function (msg, big) {
     var el = document.querySelector('.toast');
-    if (!el) return;
+    if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); }
     el.textContent = msg;
     el.classList.toggle('big', !!big);
     el.classList.add('show');
